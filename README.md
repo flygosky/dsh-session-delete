@@ -7,7 +7,7 @@ DeepSeek Harness 自带「归档」，但归档只是隐藏，`session.v4.jsonl.
 ## 功能
 
 - **悬停删除按钮** —— 每个会话行末尾出现红色垃圾桶，排在「归档」「置顶」之后。
-- **右键菜单项** —— 无悬停设备（触屏）时走会话的 `...` 菜单，同一套逻辑。
+- **菜单项** —— 无悬停设备（触屏）时走会话的 `...` 菜单，同一套逻辑。
 - **确认弹窗** —— 显示会话标题，说明日志会被永久移除；Esc 或点背景取消。
 - **真删** —— 取消置顶 / 取消归档 → 从工作区登记里摘除 → 删除会话目录 → 删除投影缓存副本 → 刷新列表。
 - **中文 / 英文** —— 跟随 DSH 界面语言。
@@ -21,7 +21,19 @@ DeepSeek Harness 自带「归档」，但归档只是隐藏，`session.v4.jsonl.
 3. 点 **添加插件**，选择这个目录（含 `package.json` 的那一层）。
 4. 启用 **删除会话**，按 `Ctrl + R` 刷新页面。
 
-### 方式二：手动装进 profile
+本地目录安装不需要本机装 git。
+
+### 方式二：从 GitHub 地址安装
+
+在 **设置 → 插件 → 添加插件** 里粘贴仓库地址：
+
+```
+https://github.com/flygosky/dsh-session-delete
+```
+
+这条路径要求本机装有 git，并且能访问 GitHub。
+
+### 方式三：手动装进 profile
 
 在 `$DSH_HOME/profiles/<profile>/package.json` 的 `dsh.profile.bundles` 里加一行 `dsh-session-delete`，然后在该目录执行 `pnpm install`，重启 DSH。
 
@@ -64,19 +76,6 @@ DeepSeek Harness 自带「归档」，但归档只是隐藏，`session.v4.jsonl.
 - 会话 id 必须匹配 `^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`，挡掉路径穿越；
 - 只删「会话目录 + 形如 `session*.jsonl(.zstd)` 的日志文件」这一种结构，遇到别的结构直接报 `unexpected-artifact` 不删；
 - 日志已经不存在时按幂等成功处理。
-
-## 开发
-
-`dev/` 下是本地验证与排障脚本，不随包发布：
-
-```bash
-node dev/verify.mjs          # 宿主删除链路（13 项）
-node dev/verify-client.mjs   # 浏览器半注册与清理逻辑（14 项）
-node dev/audit-sessions.mjs  # 只读审计：会话在/已删、缓存残留
-node dev/purge-orphan-cache.mjs [--apply]  # 清孤立缓存
-node dev/inspect-session.mjs <session-id>  # 查某会话的投影状态
-node dev/probe-lock.mjs      # 验证 Windows 带句柄删除行为
-```
 
 ## License
 
