@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Delete sessions",
+    "description": "Adds a red trash button to every sidebar session row. Clicking it asks for confirmation, then erases that session's log from disk and refreshes the list."
+  }
+}
