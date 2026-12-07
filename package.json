@@ -14,15 +14,15 @@
     "delete"
   ],
   "license": "MIT",
-  "author": "goflysky",
+  "author": "flygosky",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/goflysky/dsh-session-delete.git"
+    "url": "git+https://github.com/flygosky/dsh-session-delete.git"
   },
   "bugs": {
-    "url": "https://github.com/goflysky/dsh-session-delete/issues"
+    "url": "https://github.com/flygosky/dsh-session-delete/issues"
   },
-  "homepage": "https://github.com/goflysky/dsh-session-delete#readme",
+  "homepage": "https://github.com/flygosky/dsh-session-delete#readme",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
@@ -37,8 +37,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
-    "LICENSE",
-    "docs"
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {
